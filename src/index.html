@@ -693,6 +693,11 @@
       font-weight: 600;
     }
     .suite-link:hover { background: var(--accent-soft); border-color: #99f6e4; color: var(--accent-dark); text-decoration: none; }
+    .ext-icon { display: inline-block; margin-left: 3px; font-size: 0.88em; opacity: 0.82; }
+    .desk-callout { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; font-size: 13px; color: var(--ink-muted); margin-bottom: 12px; }
+    .desk-callout a { color: var(--accent-dark); font-weight: 700; }
+    .business-notice { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 3px solid #0f766e; border-radius: 6px; padding: 9px 12px; font-size: 12px; color: #115e59; margin-bottom: 12px; line-height: 1.45; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -717,10 +722,10 @@
         <a href="#audit-tools">Evidence &amp; Badges</a>
         <a href="#observations">Observations</a>
         <a href="#methodology">Methodology</a>
-        <a href="#alerts">Weekly Digest</a>
+        <a href="#inquiry">Inquiries &amp; NDA</a>
         <a href="#legal">Legal &amp; Privacy</a>
-        <a href="https://aivendorledger.org" target="_blank" rel="noopener">Suite Hub</a>
-        <a class="suite-link" href="https://aivendorledger.com" target="_blank" rel="noopener">Global Edition &rarr;</a>
+        <a href="https://aivendorledger.org" target="_blank" rel="noopener noreferrer">Suite Hub<span class="ext-icon" aria-hidden="true">&#8599;</span></a>
+        <a class="suite-link" href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer">Global Edition &#8599;</a>
       </nav>
     </div>
   </header>
@@ -734,10 +739,11 @@
       </p>
       <div class="hero-meta">
         <span>Last feed sync: <code id="metaGenerated">Loading…</code></span>
-        <span>Public JSON API: <a id="metaFeedLink" href="https://euailedger.com/api/v1/latest.json" target="_blank" rel="noopener">/api/v1/latest.json</a></span>
+        <span>Public JSON API: <a id="metaFeedLink" href="https://euailedger.com/api/v1/latest.json">/api/v1/latest.json</a></span>
         <span>Observation cadence: <code>Daily 06:08 UTC</code></span>
-        <span>Global edition: <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com</a></span>
-        <span>Suite hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a></span>
+        <span>Global edition: <a href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer">aivendorledger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a></span>
+        <span>Suite hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener noreferrer">aivendorledger.org<span class="ext-icon" aria-hidden="true">&#8599;</span></a></span>
+        <span>Offline verifier: <a href="https://github.com/cadan19/avl-verify" target="_blank" rel="noopener noreferrer">avl-verify<span class="ext-icon" aria-hidden="true">&#8599;</span></a></span>
       </div>
     </section>
 
@@ -848,7 +854,7 @@
         <select id="previewSourceSelect" aria-label="Select EU source for live badge and evidence pack preview">
           <option value="eual:ec:ai-office">Loading EU sources…</option>
         </select>
-        <a id="previewOpenEvidence" class="btn btn-primary" href="https://euailedger.com/api/v1/evidence.json?key=eual:ec:ai-office" target="_blank" rel="noopener">Open Live JSON Evidence Pack</a>
+        <a id="previewOpenEvidence" class="btn btn-primary" href="https://euailedger.com/api/v1/evidence.json?key=eual:ec:ai-office">Open Live JSON Evidence Pack</a>
         <button type="button" class="btn btn-copy" id="previewCopyUrl">Copy Evidence Pack URL</button>
       </div>
 
@@ -979,7 +985,7 @@
         <div class="card">
           <h3>6. Global + EU Multi-Site Synergy</h3>
           <p>
-            <strong>euailedger.com</strong> (<code>site_code=eual</code>) shares one unified, self-healing cryptographic engine with <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com</a> (<code>site_code=avl</code>), coordinated under the central <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a> suite hub so organizations can combine Global AI vendor tracking with dedicated EU AI Act provenance via identical JSON schemas.
+            <strong>euailedger.com</strong> (<code>site_code=eual</code>) shares one unified, self-healing cryptographic engine with <a href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer">aivendorledger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a> (<code>site_code=avl</code>), coordinated under the central <a href="https://aivendorledger.org" target="_blank" rel="noopener noreferrer">aivendorledger.org<span class="ext-icon" aria-hidden="true">&#8599;</span></a> suite hub so organizations can combine Global AI vendor tracking with dedicated EU AI Act provenance via identical JSON schemas.
           </p>
         </div>
       </div>
@@ -1013,31 +1019,60 @@
           </form>
         </div>
 
-        <div class="card" id="feedback">
-          <h3>Submit a European AI Source or Correction</h3>
+        <div class="card" id="inquiry">
+          <h3>Inquiries, Data Room Access &amp; EU Source Suggestions</h3>
           <p style="margin-top:0;">
-            Missing a European AI vendor, GPAI model card, training-data summary, or national AI/algorithm register URL? Share the public URL below for asynchronous review.
+            Select an inquiry type below so institutional, NDA Data Room, and EU AI Act compliance verification inquiries are separated from public source suggestions.
           </p>
-          <form id="feedbackForm">
+          <div class="desk-callout">
+            <span>Direct client, auditor &amp; M&amp;A desk:</span>
+            <a href="mailto:ops@aivendorledger.org">ops@aivendorledger.org</a>
+          </div>
+          <form id="feedbackForm" data-site-code="eual">
+            <input type="text" id="fbWebsite" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form-row">
-              <label for="fbTopic">Topic</label>
-              <select id="fbTopic">
-                <option value="[EU AI Ledger] New EU Source Suggestion">New EU Source Suggestion</option>
-                <option value="[EU AI Ledger] EU AI Act / GPAI URL Update">EU AI Act / GPAI URL Update</option>
-                <option value="[EU AI Ledger] Methodology / Audit Inquiry">Methodology / Audit Inquiry</option>
-                <option value="[EU AI Ledger] Takedown / Legal Notice">Takedown / Legal Notice</option>
+              <label for="fbTopic">Inquiry Type / Subject</label>
+              <select id="fbTopic" name="inquiry_type" required>
+                <option value="institutional_data_access">1. Institutional / Enterprise Data Access (API &amp; Time-Series)</option>
+                <option value="ma_data_room_nda">2. M&amp;A Data Room &amp; NDA Vault Inspection</option>
+                <option value="auditor_compliance_verification">3. Auditor / Compliance Verification Inquiry</option>
+                <option value="suggest_ai_vendor_source">4. Suggest Public AI Vendor Source (EU / GPAI)</option>
+                <option value="technical_correction">5. Report Broken Link</option>
               </select>
             </div>
-            <div class="form-row">
-              <label for="fbEmail">Reply email (optional)</label>
-              <input type="email" id="fbEmail" placeholder="optional@organization.eu" />
+            <div id="businessFields">
+              <div class="business-notice">
+                <strong>Zero-Tracking Privacy Notice:</strong> Business email and organization are used <em>solely</em> to process your NDA, compliance verification, or Data Room access request, in full compliance with our zero-tracking GDPR / AVG policy.
+              </div>
+              <div class="form-row">
+                <label for="fbEmail">Business Email Address *</label>
+                <input type="email" id="fbEmail" name="email" placeholder="dpo@organization.eu" required />
+              </div>
+              <div class="form-row">
+                <label for="fbOrg">Organization *</label>
+                <input type="text" id="fbOrg" name="organization" placeholder="Company, law firm, or auditor" required />
+              </div>
+              <div class="form-row">
+                <label for="fbName">Name (optional)</label>
+                <input type="text" id="fbName" name="name" placeholder="Full name or role" />
+              </div>
+            </div>
+            <div id="publicFields" style="display:none;">
+              <div class="form-row">
+                <label for="fbUrl">Public Policy / Source URL (optional)</label>
+                <input type="url" id="fbUrl" name="ref_url" placeholder="https://..." />
+              </div>
+              <div class="form-row">
+                <label for="fbOptEmail">Reply Email (optional &mdash; stays anonymous if blank)</label>
+                <input type="email" id="fbOptEmail" name="optional_email" placeholder="optional@organization.eu" />
+              </div>
             </div>
             <div class="form-row">
-              <label for="fbMessage">Details / Public URL</label>
-              <textarea id="fbMessage" rows="3" required placeholder="European vendor or regulator, document type (AI Act Notice / Model Card / ToS / DPA), and public URL…"></textarea>
+              <label for="fbMessage">Details / Message *</label>
+              <textarea id="fbMessage" name="message" rows="3" required placeholder="Describe your data access scope, NDA/Data Room inquiry, or European AI / EU AI Act URL…"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" id="fbBtn">Send Submission</button>
-            <div id="fbMsg" class="form-msg" role="status"></div>
+            <button type="submit" class="btn btn-primary" id="fbBtn">Submit Securely</button>
+            <div id="fbMsg" class="form-msg" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -1082,7 +1117,7 @@
         <div class="legal-card">
           <h3>6. Strictly Private Evidence Archive (NDA-Only)</h3>
           <p>
-            Where raw HTTP 200 public artifacts are retained internally for cryptographic hash verification, they reside in an access-restricted private archive that is never indexed, searchable, or publicly downloadable. Verification access to archived artifacts is restricted exclusively to qualified due-diligence reviews under a signed non-disclosure agreement (NDA).
+            Where raw HTTP 200 public artifacts are retained internally for cryptographic hash verification, they reside in an access-restricted private archive that is never indexed, searchable, or publicly downloadable. Verification access to archived artifacts is restricted exclusively to qualified due-diligence reviews under a signed non-disclosure agreement (NDA). Commercial, auditor, M&amp;A &amp; GDPR / AVG contact: <a href="mailto:ops@aivendorledger.org">ops@aivendorledger.org</a>.
           </p>
         </div>
       </div>
@@ -1095,10 +1130,12 @@
         &copy; <span id="copyrightYear">2026</span> <strong id="footerBrand">EU AI Ledger</strong> (<code>euailedger.com</code>) · European AI &amp; EU AI Act Observatory · Digest-Only · Zero Tracking
       </div>
       <div>
-        Global Edition: <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com</a> ·
-        Suite Hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a> ·
-        Public Feed: <a href="https://euailedger.com/api/v1/latest.json" target="_blank" rel="noopener">JSON</a> ·
-        Contact: <a href="#feedback">Submission &amp; Takedown Form</a>
+        Global Edition: <a href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer">aivendorledger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a> ·
+        Suite Hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener noreferrer">aivendorledger.org<span class="ext-icon" aria-hidden="true">&#8599;</span></a> ·
+        Verify Offline: <a href="https://github.com/cadan19/avl-verify" target="_blank" rel="noopener noreferrer">avl-verify<span class="ext-icon" aria-hidden="true">&#8599;</span></a> ·
+        Public Feed: <a href="https://euailedger.com/api/v1/latest.json">JSON</a> ·
+        Inquiries &amp; NDA: <a href="#inquiry">Inquiry Form</a> ·
+        Contact: <a href="mailto:ops@aivendorledger.org">ops@aivendorledger.org</a>
       </div>
     </div>
   </footer>
@@ -1642,10 +1679,35 @@
       }
     });
 
-    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+    const fbForm = document.getElementById('feedbackForm');
+    const fbSel = document.getElementById('fbTopic');
+    const fbBizBox = document.getElementById('businessFields');
+    const fbPubBox = document.getElementById('publicFields');
+    const fbEmailEl = document.getElementById('fbEmail');
+    const fbOrgEl = document.getElementById('fbOrg');
+    const FB_BIZ_TYPES = {
+      institutional_data_access: true,
+      ma_data_room_nda: true,
+      auditor_compliance_verification: true
+    };
+    function syncFbFields() {
+      const isBiz = Boolean(FB_BIZ_TYPES[fbSel.value]);
+      if (fbBizBox) fbBizBox.style.display = isBiz ? '' : 'none';
+      if (fbPubBox) fbPubBox.style.display = isBiz ? 'none' : '';
+      if (fbEmailEl) fbEmailEl.required = isBiz;
+      if (fbOrgEl) fbOrgEl.required = isBiz;
+    }
+    fbSel.addEventListener('change', syncFbFields);
+    syncFbFields();
+
+    fbForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if ((document.getElementById('fbWebsite').value || '').trim()) return;
+      if (!fbForm.reportValidity()) return;
       const msg = document.getElementById('fbMsg');
       const btn = document.getElementById('fbBtn');
+      const typeVal = fbSel.value;
+      const isBiz = Boolean(FB_BIZ_TYPES[typeVal]);
       msg.className = 'form-msg';
       btn.disabled = true;
       try {
@@ -1653,17 +1715,24 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            topic: document.getElementById('fbTopic').value,
-            email: document.getElementById('fbEmail').value.trim(),
-            message: document.getElementById('fbMessage').value.trim()
+            inquiry_type: typeVal,
+            site_code: fbForm.getAttribute('data-site-code') || LEDGER_CONFIG.siteCode,
+            email: isBiz ? document.getElementById('fbEmail').value.trim() : document.getElementById('fbOptEmail').value.trim(),
+            organization: isBiz ? document.getElementById('fbOrg').value.trim() : '',
+            name: isBiz ? document.getElementById('fbName').value.trim() : '',
+            url: (!isBiz ? document.getElementById('fbUrl').value.trim() : '') || window.location.href,
+            message: document.getElementById('fbMessage').value.trim(),
+            website: document.getElementById('fbWebsite').value.trim()
           })
         });
-        if (!res.ok) throw new Error('Submission failed (HTTP ' + res.status + ')');
-        msg.textContent = 'Thank you — your EU source submission has been received.';
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || j.ok === false) throw new Error(j.error || ('Submission failed (HTTP ' + res.status + ')'));
+        msg.textContent = 'Thank you — received securely by ops@aivendorledger.org.';
         msg.className = 'form-msg ok';
-        document.getElementById('feedbackForm').reset();
+        fbForm.reset();
+        syncFbFields();
       } catch (err) {
-        msg.textContent = err.message;
+        msg.textContent = err.message + ' (or email ops@aivendorledger.org)';
         msg.className = 'form-msg err';
       } finally {
         btn.disabled = false;
