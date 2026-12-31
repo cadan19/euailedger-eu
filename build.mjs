@@ -254,7 +254,7 @@ function renderVendorPage(cfg, r, generatedUtc) {
 <body>
   <div class="wrap">
     <nav>
-      <div><a href="/">← ${escHtml(cfg.brand)}</a> · <a href="https://aivendorledger.org/">Global Hub</a></div>
+      <div><a href="/">← ${escHtml(cfg.brand)}</a> · <a href="https://aivendorledger.org/" target="_blank" rel="noopener noreferrer">Global Hub ↗</a></div>
       <div><code>${escHtml(r.canonical_key)}</code></div>
     </nav>
 
@@ -263,9 +263,9 @@ function renderVendorPage(cfg, r, generatedUtc) {
     <p class="muted">Monitored Source URL: <a href="${escHtml(r.source_url)}" target="_blank" rel="noopener noreferrer">${escHtml(r.source_url)}</a></p>
 
     <div class="actions">
-      <a class="btn primary" href="${escHtml(evUrl)}" target="_blank" rel="noopener">Download Evidence Pack JSON</a>
-      <a class="btn" href="${escHtml(badgeUrl)}" target="_blank" rel="noopener">Live Verification Badge SVG</a>
-      <a class="btn" href="https://github.com/cadan19/avl-verify" target="_blank" rel="noopener">Offline CLI Verifier</a>
+      <a class="btn primary" href="${escHtml(evUrl)}">Download Evidence Pack JSON</a>
+      <a class="btn" href="${escHtml(badgeUrl)}">Live Verification Badge SVG</a>
+      <a class="btn" href="https://github.com/cadan19/avl-verify" target="_blank" rel="noopener noreferrer">Offline CLI Verifier ↗</a>
     </div>
 
     <div class="grid">
@@ -305,7 +305,7 @@ function renderVendorPage(cfg, r, generatedUtc) {
     </section>
 
     <footer>
-      <strong>Digest-Only Boundary:</strong> This page publishes factual SHA-256 digests, HTTP telemetry, structural headings/domain metadata, and RFC 3161 timestamps only. No copyrighted vendor policy text is reproduced. © 2026 ${escHtml(cfg.brand)}.
+      <strong>Digest-Only Boundary:</strong> This page publishes factual SHA-256 digests, HTTP telemetry, structural headings/domain metadata, and RFC 3161 timestamps only. No copyrighted vendor policy text is reproduced. Contact: <a href="mailto:ops@aivendorledger.org">ops@aivendorledger.org</a>. © 2026 ${escHtml(cfg.brand)}.
     </footer>
   </div>
 </body>
@@ -341,7 +341,7 @@ async function buildEdition(cfg) {
     .map((r) => {
       const evUrl = `${cfg.origin}/api/v1/evidence.json?key=${encodeURIComponent(r.canonical_key)}`;
       const h = r.norm_sha256 || r.sha256 || '';
-      return `<tr><td><div class="vendor-name"><a href="${r.detail_path}">${escHtml(r.vendor)}</a></div><div class="scope-name">${escHtml(r.scope)}</div></td><td>${escHtml(r.fetch_outcome)} (HTTP ${escHtml(r.http_status)})</td><td><div class="mono">${h ? escHtml(h.slice(0, 12)) + '…' : 'null'}</div></td><td>${r.has_vault_copy ? 'Vault Archived' : 'No Copy'} · ${r.tsa_verified ? 'RFC 3161' : 'Pending'}</td><td class="mono">${fmtUtc(r.observed_utc)}</td><td><a class="btn btn-primary" href="${r.detail_path}">Ledger Page</a> <a class="btn" href="${evUrl}" target="_blank" rel="noopener">Evidence JSON</a></td></tr>`;
+      return `<tr><td><div class="vendor-name"><a href="${r.detail_path}">${escHtml(r.vendor)}</a></div><div class="scope-name">${escHtml(r.scope)}</div></td><td>${escHtml(r.fetch_outcome)} (HTTP ${escHtml(r.http_status)})</td><td><div class="mono">${h ? escHtml(h.slice(0, 12)) + '…' : 'null'}</div></td><td>${r.has_vault_copy ? 'Vault Archived' : 'No Copy'} · ${r.tsa_verified ? 'RFC 3161' : 'Pending'}</td><td class="mono">${fmtUtc(r.observed_utc)}</td><td><a class="btn btn-primary" href="${r.detail_path}">Ledger Page</a> <a class="btn" href="${evUrl}">Evidence JSON</a></td></tr>`;
     })
     .join('\n');
 
