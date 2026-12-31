@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU AI Ledger — Cryptographic Observatory for European AI Vendors &amp; EU AI Act Disclosures</title>
+  <link rel="canonical" href="https://euailedger.com/" />
+  <meta name="description" content="Independent, digest-only cryptographic observatory tracking European AI vendors, EU AI Act (Regulation 2024/1689) compliance notices, GPAI model cards, high-risk transparency obligations, SHA-256 hash chains, and RFC 3161 timestamps." />
+  <meta name="robots" content="index,follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EU AI Ledger" />
+  <meta property="og:url" content="https://euailedger.com/" />
+  <meta property="og:title" content="EU AI Ledger — European AI Vendors &amp; EU AI Act Cryptographic Observatory" />
+  <meta property="og:description" content="Daily SHA-256 digests, append-only hash chains, RFC 3161 timestamps, Private Evidence Vault status, and machine-readable JSON Evidence Packs for European AI vendors, GPAI disclosures, and EU AI Act guidance." />
+  <meta property="og:image" content="https://euailedger.com/favicon.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="EU AI Ledger — European AI &amp; EU AI Act Change Observatory" />
+  <meta name="twitter:description" content="Verifiable, digest-only change history for European AI vendors, GPAI compliance, high-risk AI transparency obligations, and EU AI Office references." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://euailedger.com/#website",
+        "name": "EU AI Ledger",
+        "url": "https://euailedger.com/",
+        "description": "Independent, digest-only cryptographic observatory tracking European AI vendors, EU AI Act (Regulation 2024/1689) notices, GPAI transparency disclosures, high-risk AI signals, and regulatory updates.",
+        "sameAs": [
+          "https://aivendorledger.com/",
+          "https://aivendorledger.org/"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "EU AI Ledger — Daily European AI Vendor & EU AI Act Digest Feed",
+        "description": "Machine-readable, digest-only cryptographic attestations (SHA-256 hashes, append-only hash chains, RFC 3161 timestamps, redirect chains, and EU AI Act article tags) across European AI vendors and official EU AI Act regulatory references.",
+        "url": "https://euailedger.com/",
+        "isAccessibleForFree": true,
+        "keywords": [
+          "EU AI Act",
+          "Regulation 2024/1689",
+          "GPAI",
+          "General-Purpose AI",
+          "High-Risk AI",
+          "European AI Vendors",
+          "Transparency Obligations",
+          "EU AI Office",
+          "RFC 3161",
+          "SHA-256 Hash Chain"
+        ],
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://euailedger.com/api/v1/latest.json"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #065f46;
+      --ok-bd: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-fg: #92400e;
+      --warn-bd: #fde68a;
+      --err-bg: #fef2f2;
+      --err-fg: #991b1b;
+      --err-bd: #fecaca;
+      --info-bg: #eff6ff;
+      --info-fg: #1e40af;
+      --info-bd: #bfdbfe;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top institutional banner */
+    .topbar {
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar strong { color: #f8fafc; font-weight: 600; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: #0f172a;
+      color: #5eead4;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin: 0;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    nav a { color: var(--ink-muted); }
+    nav a:hover { color: var(--ink); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      max-width: 820px;
+    }
+    .hero p.lead {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 820px;
+      margin: 0 0 20px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .hero-meta code {
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px 10px 0 0;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="search"], select, input[type="email"], input[type="text"], textarea {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    input[type="search"] { min-width: 240px; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #99f6e4;
+      border-color: var(--accent);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+    }
+
+    /* Ledger Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+      background: var(--bg);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .vendor-name { font-weight: 700; color: var(--ink); }
+    .scope-name { color: var(--ink-muted); font-size: 12.5px; }
+    .url-line {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      margin: 1px 3px 2px 0;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+    .pill-err { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-bd); }
+    .pill-info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
+    .pill-neutral { background: var(--surface-alt); color: var(--ink-muted); border-color: var(--border); }
+    .pill-vault { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .pill-tsa { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .mono-muted {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-subtle);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); color: #ffffff; }
+    .btn-accent-soft {
+      background: var(--accent-soft);
+      border-color: #5eead4;
+      color: var(--accent-dark);
+    }
+    .btn-accent-soft:hover { background: #ccfbf1; color: var(--accent-dark); }
+    .btn-copy {
+      font-size: 11.5px;
+      padding: 4px 9px;
+    }
+    .btn-copy.copied {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+      color: var(--ok-fg);
+    }
+    .actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+      min-width: 158px;
+    }
+    .actions-col .btn { justify-content: center; }
+
+    /* Vault callout strip */
+    .vault-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 13px 16px;
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .vault-banner strong { color: var(--ink); }
+
+    /* Audit tools / preview studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .badge-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .preview-toolbar label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Notable observations timeline */
+    .obs-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .obs-item {
+      border-left: 3px solid var(--accent);
+      padding: 2px 0 2px 12px;
+    }
+    .obs-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .obs-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .obs-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Sections */
+    section.block {
+      margin: 44px 0;
+    }
+    section.block h2 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    section.block p.section-intro {
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+      max-width: 780px;
+      font-size: 14.5px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 15.5px;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .card ul { padding-left: 18px; margin: 8px 0 0; }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    /* Digest & Feedback two-column */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .form-row label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .form-msg {
+      font-size: 13px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 6px;
+      display: none;
+    }
+    .form-msg.ok { display: block; background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-bd); }
+    .form-msg.err { display: block; background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--err-bd); }
+
+    /* Legal framework */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid #0f172a;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .legal-card h3 {
+      font-size: 14px;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .legal-card p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Modal */
+    dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0;
+      max-width: 720px;
+      width: calc(100% - 32px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-body { padding: 20px; font-size: 13.5px; }
+    .kv-list {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 6px 12px;
+      margin: 0 0 14px;
+      font-size: 12.5px;
+    }
+    .kv-list dt { color: var(--ink-subtle); font-weight: 600; }
+    .kv-list dd { margin: 0; word-break: break-all; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 48px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .kv-list { grid-template-columns: 1fr; }
+      input[type="search"] { min-width: 100%; }
+    }
+      .pill-eu { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .pill-art { background: #f8fafc; color: #334155; border-color: #cbd5e1; font-family: var(--mono); }
+    .eu-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .suite-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .suite-link:hover { background: var(--accent-soft); border-color: #99f6e4; color: var(--accent-dark); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>EUROPEAN EDITION · DIGEST-ONLY OBSERVATORY</strong> · Zero copyrighted text published · Append-only SHA-256 chains &amp; RFC 3161 timestamps</span>
+      <span>Zero cookies · Zero tracking · Independent &amp; non-affiliated</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark">EU</div>
+        <div>
+          <p class="brand-title" id="brandTitle">EU AI Ledger</p>
+          <p class="brand-sub" id="brandSub">European AI Vendors &amp; EU AI Act Observatory</p>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#ledger">Live EU Ledger</a>
+        <a href="#audit-tools">Evidence &amp; Badges</a>
+        <a href="#observations">Observations</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#alerts">Weekly Digest</a>
+        <a href="#legal">Legal &amp; Privacy</a>
+        <a href="https://aivendorledger.org" target="_blank" rel="noopener">Suite Hub</a>
+        <a class="suite-link" href="https://aivendorledger.com" target="_blank" rel="noopener">Global Edition &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow" id="heroEyebrow">European Edition · Regulation (EU) 2024/1689 · Automated Daily Attestations</div>
+      <h1 id="heroHeading">Verifiable Change History for European AI Vendors &amp; EU AI Act Disclosures</h1>
+      <p class="lead" id="heroLead">
+        Independent cryptographic observatory monitoring <strong>European AI vendors</strong>, sovereign EU AI cloud providers, <strong>General-Purpose AI (GPAI)</strong> model documentation, <strong>high-risk AI</strong> transparency signals, and official <strong>EU AI Act</strong> regulatory texts (Art. 50, Art. 53, Art. 55, Annex III). Every daily observation records normalized SHA-256 digests, redirect chains, append-only hash links, RFC 3161 timestamps, and private archive status — strictly digest-only for DPOs, compliance officers, and B2B/B2G procurement teams.
+      </p>
+      <div class="hero-meta">
+        <span>Last feed sync: <code id="metaGenerated">Loading…</code></span>
+        <span>Public JSON API: <a id="metaFeedLink" href="https://euailedger.com/api/v1/latest.json" target="_blank" rel="noopener">/api/v1/latest.json</a></span>
+        <span>Observation cadence: <code>Daily 06:08 UTC</code></span>
+        <span>Global edition: <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com</a></span>
+        <span>Suite hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a></span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="EU Ledger summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Monitored EU Sources</div>
+        <div class="kpi-val" id="kpiTotal">—</div>
+        <div class="kpi-sub">European vendors &amp; EU AI Act URLs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Verified (HTTP 200)</div>
+        <div class="kpi-val" id="kpiVerified">—</div>
+        <div class="kpi-sub" id="kpiBlockedSub">WAF / error tracked transparently</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Private Vault Backed</div>
+        <div class="kpi-val" id="kpiVault">—</div>
+        <div class="kpi-sub">Strict private archive (NDA-only)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">RFC 3161 Timestamped</div>
+        <div class="kpi-val" id="kpiTsa">—</div>
+        <div class="kpi-sub">Independent TSA signed proofs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Changes &amp; Anomalies</div>
+        <div class="kpi-val" id="kpiAnomalies">—</div>
+        <div class="kpi-sub" id="kpiChangedSub">Hash, redirect &amp; status signals</div>
+      </div>
+    </section>
+
+    <div class="vault-banner" role="note" aria-label="Private Evidence Vault status explanation">
+      <div>
+        <strong>Private Evidence Vault (Strictly Private · NDA-Only):</strong> Every verified HTTP 200 observation archives the untouched raw HTML or PDF artifact in an access-restricted, content-addressed vault (<code>eual/</code> partition) keyed by raw SHA-256. Public outputs expose only cryptographic digests, EU AI Act metadata tags, and a boolean <code>has_vault_copy</code> status — never copyrighted text or storage paths.
+      </div>
+      <a class="btn btn-accent-soft" href="#audit-tools">Evidence Packs &amp; Badges &darr;</a>
+    </div>
+
+    <section id="ledger" aria-label="Live European AI Attestation Ledger">
+      <div class="controls">
+        <div class="control-group">
+          <input type="search" id="searchInput" placeholder="Filter by European vendor, EU AI Act article (Art. 53), GPAI, country, or hash…" aria-label="Filter EU ledger" />
+          <select id="classFilter" aria-label="Filter by document class">
+            <option value="">All document classes</option>
+            <option value="ai_act_notice">EU AI Act Notice</option>
+            <option value="regulatory_guidance">EU Regulatory Guidance</option>
+            <option value="model_card">Model Card / GPAI Docs</option>
+            <option value="training_summary">Training Data Summary</option>
+            <option value="transparency_report">Transparency / Algorithm Register</option>
+            <option value="tos">Terms of Service</option>
+            <option value="privacy_policy">Privacy Policy (GDPR)</option>
+            <option value="dpa">DPA / Sovereign Cloud Terms</option>
+          </select>
+          <select id="scopeFilter" aria-label="Filter by EU AI Act focus">
+            <option value="">All EU AI Act scopes</option>
+            <option value="gpai">GPAI &amp; Foundation Models</option>
+            <option value="high_risk">High-Risk &amp; Public Registers</option>
+            <option value="transparency">Art. 50 Transparency / Media</option>
+            <option value="regulatory">EU &amp; National Regulators</option>
+            <option value="sovereign">Sovereign EU Cloud / Enterprise</option>
+          </select>
+          <select id="outcomeFilter" aria-label="Filter by status">
+            <option value="">All outcomes</option>
+            <option value="verified">Verified (HTTP 200)</option>
+            <option value="blocked_waf">WAF Blocked (403/429)</option>
+            <option value="http_error">HTTP Error</option>
+            <option value="network_error">Network Error</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="toggle-pill">
+            <input type="checkbox" id="anomalyOnly" />
+            Changes / Anomalies only
+          </label>
+          <span class="mono-muted" id="rowCountLabel">—</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>European Provider &amp; EU AI Act Scope</th>
+              <th>Status &amp; Signals</th>
+              <th>SHA-256 &amp; Chain Proof</th>
+              <th>Vault &amp; RFC 3161</th>
+              <th>Observed / Last Change (UTC)</th>
+              <th>Evidence &amp; Badges</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody">
+            <tr>
+              <td colspan="6" style="text-align:center;padding:32px;color:#64748b;">Loading latest European AI cryptographic attestations…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="audit-tools" class="block">
+      <h2>EU AI Act Evidence Packs &amp; Verification Badges for DPOs, TPRM &amp; Audit Teams</h2>
+      <p class="section-intro">
+        Built for European compliance officers, data protection officers (DPOs), public-sector B2G procurement teams, and AI governance platforms preparing verifiable documentation for <strong>EU AI Act</strong> obligations (GPAI transparency under Art. 53, synthetic-media disclosure under Art. 50, high-risk system readiness under Art. 6 &amp; Annex III, and GDPR Art. 28 vendor governance).
+      </p>
+
+      <div class="preview-toolbar">
+        <label for="previewSourceSelect">Live Preview Source:</label>
+        <select id="previewSourceSelect" aria-label="Select EU source for live badge and evidence pack preview">
+          <option value="eual:ec:ai-office">Loading EU sources…</option>
+        </select>
+        <a id="previewOpenEvidence" class="btn btn-primary" href="https://euailedger.com/api/v1/evidence.json?key=eual:ec:ai-office" target="_blank" rel="noopener">Open Live JSON Evidence Pack</a>
+        <button type="button" class="btn btn-copy" id="previewCopyUrl">Copy Evidence Pack URL</button>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <h3>Embeddable EU AI Ledger SVG Badges</h3>
+          <p style="margin-top:0;">
+            Embed a live, zero-cookie verification badge in AI inventories, public-sector procurement dossiers, Trust Centers, or technical documentation. Each badge reflects the latest daily HTTP verification status, SHA-256 digest indicator, and RFC 3161 timestamp proof.
+          </p>
+          <ul>
+            <li><strong>Zero tracking:</strong> static SVG with zero cookies or third-party scripts.</li>
+            <li><strong>Always current:</strong> refreshed automatically after every 06:08 UTC attestation run.</li>
+            <li><strong>Audit-linked:</strong> links straight to the machine-readable JSON Evidence Pack (<code>?site=eual</code>).</li>
+          </ul>
+          <div class="badge-stage">
+            <img id="previewBadgeImg" src="https://euailedger.com/api/v1/badge.svg?key=eual:ec:ai-office" alt="Live EU AI Ledger SVG verification badge preview" style="height:24px;max-width:100%;" />
+            <span class="mono-muted" id="previewBadgeKey">key=eual:ec:ai-office · site=eual</span>
+          </div>
+          <div class="code-head">
+            <span>HTML Embed Code</span>
+            <button type="button" class="btn btn-copy" id="previewCopyHtml">Copy HTML</button>
+          </div>
+          <div class="code-box" id="previewHtmlBox">Loading…</div>
+          <div class="code-head">
+            <span>Markdown Embed (GitHub / Notion / AI Inventories)</span>
+            <button type="button" class="btn btn-copy" id="previewCopyMd">Copy Markdown</button>
+          </div>
+          <div class="code-box" id="previewMdBox">Loading…</div>
+        </div>
+
+        <div class="card">
+          <h3>Machine-Readable JSON Evidence Packs</h3>
+          <p style="margin-top:0;">
+            Every monitored European AI vendor disclosure and EU regulatory reference exposes a permanent, digest-only JSON Evidence Pack engineered for GRC ingestion, EU AI Act technical files, and third-party risk audits.
+          </p>
+          <ul>
+            <li><strong>Tamper-evident chain:</strong> full <code>prev_hash &rarr; row_hash</code> timeline with live continuity verification.</li>
+            <li><strong>Independent time proof:</strong> RFC 3161 TSA provider, serial number, UTC generation time, and offline OpenSSL verify command.</li>
+            <li><strong>Signal transparency:</strong> complete redirect-chain hops, status transitions, anomaly flags, and boolean <code>has_vault_copy</code> status.</li>
+          </ul>
+          <div class="code-head">
+            <span>CLI / GRC Pull Command</span>
+            <button type="button" class="btn btn-copy" id="previewCopyCurl">Copy curl</button>
+          </div>
+          <div class="code-box" id="previewCurlBox">Loading…</div>
+          <div class="code-head">
+            <span>Digest-Only Evidence Pack Schema (Excerpt)</span>
+            <span class="pill pill-vault">Zero Raw Policy Text</span>
+          </div>
+          <div class="code-box" id="previewJsonSample">{
+  "schema_version": "1.0",
+  "site_code": "eual",
+  "canonical_key": "eual:ec:ai-office",
+  "digest_only": true,
+  "chain_continuity_verified": true,
+  "latest": {
+    "http_status": 200,
+    "sha256": "...",
+    "row_hash": "...",
+    "has_vault_copy": true,
+    "tsa_verified": true,
+    "tsa_provider": "freetsa"
+  },
+  "offline_verification": {
+    "openssl_command": "openssl ts -verify -digest &lt;row_hash&gt; -in response.tsr -CAfile cacert.pem"
+  }
+}</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="observations" class="block">
+      <h2>EU AI Act Milestones &amp; Notable Observations</h2>
+      <p class="section-intro">
+        Factual log of European AI compliance milestones, vendor disclosure shifts, and cryptographic infrastructure events tracked by the observatory.
+      </p>
+      <div class="split-grid">
+        <div class="card">
+          <h3>European Regulatory &amp; Infrastructure Milestones</h3>
+          <ul class="obs-list" id="notableObsList"></ul>
+        </div>
+        <div class="card">
+          <h3>Latest Detected European Changes (Live Feed)</h3>
+          <p style="margin-top:0;">Automatically populated from the most recent verified hash changes, redirect shifts, and anomaly signals across tracked EU sources.</p>
+          <ul class="obs-list" id="liveChangesList">
+            <li class="obs-item"><p class="obs-desc">Loading recent verified observations…</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology" class="block">
+      <h2>EU AI Act Methodology &amp; Cryptographic Provenance</h2>
+      <p class="section-intro">
+        Designed for European compliance, DPO, legal, and procurement teams tracking how <strong>European AI vendors</strong> and EU authorities update public legal, GPAI, and high-risk AI disclosures over the 2026–2030 enforcement window — without redistributing copyrighted texts.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>1. EU AI Act Coverage (GPAI, Art. 50 &amp; High-Risk)</h3>
+          <p>
+            Monitors public terms, privacy notices, model cards, training-data transparency references, and AI ethics disclosures from leading European AI providers (e.g., Mistral AI, Aleph Alpha, DeepL, Hugging Face, Black Forest Labs, SAP, Scaleway, OVHcloud) alongside primary texts from the <strong>EU AI Office</strong>, <strong>EUR-Lex (Reg. 2024/1689)</strong>, and national registers.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Deterministic Hashing &amp; Redirect Logging</h3>
+          <p>
+            Each active URL is fetched daily at <code>06:08 UTC</code>, recording up to 5 HTTP redirect hops (<code>redirect_chain</code>, <code>final_url</code>), status codes, and byte lengths. HTML pages undergo deterministic tag/script/whitespace normalization prior to SHA-256 hashing; binary PDFs are hashed directly on raw bytes.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Append-Only Tamper-Evident Hash Chain</h3>
+          <p>
+            PostgreSQL triggers block <code>UPDATE</code> and <code>DELETE</code> operations on attestation rows and link every daily observation cryptographically via <code>prev_hash &rarr; row_hash</code>, creating an irreproducible longitudinal audit trail for European compliance timelines.
+          </p>
+        </div>
+        <div class="card">
+          <h3>4. Independent RFC 3161 Timestamping</h3>
+          <p>
+            Every recorded chain hash (<code>row_hash</code>) is stamped via standard ASN.1 DER RFC 3161 requests against an independent Time Stamping Authority (FreeTSA primary, DigiCert fallback). Signed DER tokens are stored append-only and can be verified offline with OpenSSL.
+          </p>
+        </div>
+        <div class="card">
+          <h3>5. Strictly Private Evidence Vault (NDA-Only)</h3>
+          <p>
+            Verified HTTP 200 raw HTML/PDF artifacts are archived in a strictly private, content-addressed storage partition (<code>policy-vault/eual/</code>) keyed by raw SHA-256. Public feeds never expose raw documents or storage paths; hash-to-artifact verification is available strictly under NDA.
+          </p>
+        </div>
+        <div class="card">
+          <h3>6. Global + EU Multi-Site Synergy</h3>
+          <p>
+            <strong>euailedger.com</strong> (<code>site_code=eual</code>) shares one unified, self-healing cryptographic engine with <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com</a> (<code>site_code=avl</code>), coordinated under the central <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a> suite hub so organizations can combine Global AI vendor tracking with dedicated EU AI Act provenance via identical JSON schemas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="alerts" class="block">
+      <h2>Autonomous EU Digest &amp; Source Submissions</h2>
+      <p class="section-intro">
+        Receive a plain, digest-only weekly summary of European AI vendor hash changes and EU AI Act reference updates, or suggest a public European AI provider or national register URL.
+      </p>
+      <div class="split-grid">
+        <div class="card">
+          <h3>Weekly EU AI Change Digest (Double Opt-In)</h3>
+          <p style="margin-top:0;">
+            Sent every Monday at 07:10 UTC once confirmed. Strictly digest-only hashes and Evidence Pack links, zero marketing, zero tracking pixels, and one-click permanent GDPR/AVG Art. 17 deletion in every email. Work or institutional domains are encouraged.
+          </p>
+          <form id="subscribeForm">
+            <div class="form-row">
+              <label for="subEmail">Work, DPO, or compliance email</label>
+              <input type="email" id="subEmail" required placeholder="dpo@company.eu" autocomplete="email" />
+            </div>
+            <div class="form-row">
+              <label for="subCadence">Notification cadence</label>
+              <select id="subCadence">
+                <option value="weekly">Weekly EU digest (Mondays 07:10 UTC)</option>
+                <option value="change_alert">Change alert priority</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="subBtn">Request Opt-In Confirmation</button>
+            <div id="subMsg" class="form-msg" role="status"></div>
+          </form>
+        </div>
+
+        <div class="card" id="feedback">
+          <h3>Submit a European AI Source or Correction</h3>
+          <p style="margin-top:0;">
+            Missing a European AI vendor, GPAI model card, training-data summary, or national AI/algorithm register URL? Share the public URL below for asynchronous review.
+          </p>
+          <form id="feedbackForm">
+            <div class="form-row">
+              <label for="fbTopic">Topic</label>
+              <select id="fbTopic">
+                <option value="[EU AI Ledger] New EU Source Suggestion">New EU Source Suggestion</option>
+                <option value="[EU AI Ledger] EU AI Act / GPAI URL Update">EU AI Act / GPAI URL Update</option>
+                <option value="[EU AI Ledger] Methodology / Audit Inquiry">Methodology / Audit Inquiry</option>
+                <option value="[EU AI Ledger] Takedown / Legal Notice">Takedown / Legal Notice</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="fbEmail">Reply email (optional)</label>
+              <input type="email" id="fbEmail" placeholder="optional@organization.eu" />
+            </div>
+            <div class="form-row">
+              <label for="fbMessage">Details / Public URL</label>
+              <textarea id="fbMessage" rows="3" required placeholder="European vendor or regulator, document type (AI Act Notice / Model Card / ToS / DPA), and public URL…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="fbBtn">Send Submission</button>
+            <div id="fbMsg" class="form-msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="legal" class="block">
+      <h2>Legal Boundaries, Disclaimers &amp; Zero-Tracking Privacy</h2>
+      <p class="section-intro">
+        EU AI Ledger operates under strict factual, copyright-safe, and GDPR/AVG privacy-by-design boundaries.
+      </p>
+      <div class="legal-grid">
+        <div class="legal-card">
+          <h3>1. Independent Observatory · No Affiliation</h3>
+          <p>
+            <strong>euailedger.com</strong> is operated independently as an automated technical observatory. It is not affiliated with, endorsed by, sponsored by, or acting on behalf of the European Commission, the EU AI Office, any national supervisory authority, or any European AI vendor listed herein. All names and trademarks belong solely to their respective owners.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>2. Digest-Only Publication &amp; Copyright Boundary</h3>
+          <p>
+            No full or partial copyrighted vendor legal texts or third-party reports are published, mirrored, or redistributed on this site or through any API or Evidence Pack. Public outputs consist strictly of factual technical metadata: cryptographic hashes (SHA-256), HTTP status codes, redirect paths, byte lengths, timestamps, and change indicators.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>3. Public-Only Observation</h3>
+          <p>
+            Automated checks access only publicly reachable URLs via standard HTTP GET requests without authentication bypass, credential stuffing, CAPTCHA circumvention, or WAF evasion. When an endpoint returns HTTP 403/429, the status is transparently logged as <code>blocked_waf</code> with a null content hash.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>4. No Legal Advice &amp; No EU AI Act Conformity Assessment</h3>
+          <p>
+            All data, EU AI Act article tags, hashes, anomaly flags, badges, and JSON Evidence Packs are provided &ldquo;as is&rdquo; strictly for informational and technical audit-reference purposes. Nothing on this site constitutes legal advice, regulatory interpretation, conformity assessment, CE-marking validation, or compliance certification under Regulation (EU) 2024/1689 or GDPR.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>5. Zero-Tracking Privacy &amp; GDPR / AVG Compliance</h3>
+          <p>
+            This site sets zero cookies, loads zero third-party analytics or ad scripts, and never stores visitor IP addresses, browser fingerprints, or user-agent strings. An optional minimal first-party event beacon records aggregate non-PII counts only. Weekly digest emails operate strictly on double opt-in and are permanently deleted on one-click unsubscribe (GDPR Art. 6(1)(a) &amp; Art. 17).
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>6. Strictly Private Evidence Archive (NDA-Only)</h3>
+          <p>
+            Where raw HTTP 200 public artifacts are retained internally for cryptographic hash verification, they reside in an access-restricted private archive that is never indexed, searchable, or publicly downloadable. Verification access to archived artifacts is restricted exclusively to qualified due-diligence reviews under a signed non-disclosure agreement (NDA).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        &copy; <span id="copyrightYear">2026</span> <strong id="footerBrand">EU AI Ledger</strong> (<code>euailedger.com</code>) · European AI &amp; EU AI Act Observatory · Digest-Only · Zero Tracking
+      </div>
+      <div>
+        Global Edition: <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com</a> ·
+        Suite Hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a> ·
+        Public Feed: <a href="https://euailedger.com/api/v1/latest.json" target="_blank" rel="noopener">JSON</a> ·
+        Contact: <a href="#feedback">Submission &amp; Takedown Form</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verification & Badge Modal -->
+  <dialog id="detailModal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Attestation Details</h3>
+      <button type="button" class="btn" id="modalClose">Close</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <script>
+    const LEDGER_CONFIG = {
+      siteCode: 'eual',
+      brandMark: 'EU',
+      brandName: 'EU AI Ledger',
+      brandSub: 'European AI Vendors & EU AI Act Observatory',
+      siteOrigin: 'https://euailedger.com',
+      apiBase: 'https://euailedger.com/api/v1',
+      feedEndpoint: 'https://euailedger.com/api/v1/latest.json',
+      evidenceEndpoint: 'https://euailedger.com/api/v1/evidence.json',
+      badgeEndpoint: 'https://euailedger.com/api/v1/badge.svg',
+      beaconEndpoint: 'https://euailedger.com/api/v1/event',
+      subscribeEndpoint: 'https://euailedger.com/api/v1/subscribe',
+      feedbackEndpoint: 'https://euailedger.com/api/v1/feedback',
+      enablePrivacyBeacon: true
+    };
+
+    const NOTABLE_OBSERVATIONS = [
+      {
+        date: '2026-12-30',
+        tag: 'EU Launch',
+        title: 'EU AI Ledger Cryptographic Baseline Established (site_code=eual)',
+        detail: 'Launched daily 06:08 UTC digest-only tracking across flagship European AI vendors (Mistral AI, Aleph Alpha, DeepL, Hugging Face, Black Forest Labs, Synthesia, ElevenLabs, SAP, Scaleway, OVHcloud), OpenEuroLLM, and primary EU AI Act texts (EUR-Lex Reg. 2024/1689, EU AI Office, GPAI Code of Practice, NL Algorithm Register).'
+      },
+      {
+        date: '2026-12-30',
+        tag: 'Proof Stack',
+        title: 'Private Evidence Vault (eual/) & RFC 3161 TSA Verification Live',
+        detail: 'All verified HTTP 200 European disclosures archive raw HTML/PDF copies in the private policy-vault/eual/ partition alongside append-only SHA-256 hash chains, FreeTSA/DigiCert RFC 3161 timestamps, and daily 06:25 UTC automated self-healing checks.'
+      },
+      {
+        date: '2026-08-02',
+        tag: 'EU AI Act',
+        title: 'EU AI Act GPAI & Governance Rules in Force — High-Risk Readiness Window',
+        detail: 'General-Purpose AI (GPAI) model obligations (Art. 53 & Art. 55) and EU AI Office governance apply across the EEA, while high-risk AI system obligations (Art. 6, Annex III, Art. 49) advance toward full enforcement.'
+      }
+    ];
+
+    const DOC_CLASS_LABELS = {
+      tos: 'Terms of Service',
+      privacy_policy: 'Privacy Policy',
+      dpa: 'DPA / Cloud Terms',
+      api_terms: 'API Terms',
+      subprocessors: 'Subprocessors',
+      acceptable_use: 'Acceptable Use',
+      security_policy: 'Security Policy',
+      ai_act_notice: 'EU AI Act Notice',
+      model_card: 'Model Card',
+      training_summary: 'Training Summary',
+      transparency_report: 'Transparency / Register',
+      regulatory_guidance: 'EU Regulatory Guidance',
+      other: 'Legal Document'
+    };
+
+    let allRows = [];
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtUtc(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 19);
+      return d.toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+    }
+
+    function fmtBytes(n) {
+      if (n === null || n === undefined) return '—';
+      if (n < 1024) return n + ' B';
+      return (n / 1024).toFixed(1) + ' KB';
+    }
+
+    function matchesScopeFilter(row, scopeVal) {
+      if (!scopeVal) return true;
+      const meta = row.source_metadata || {};
+      const hay = [meta.ai_act_scope, meta.provider_type, row.doc_class, (meta.ai_act_articles || []).join(' ')].join(' ').toLowerCase();
+      if (scopeVal === 'gpai') return hay.includes('gpai') || hay.includes('foundation');
+      if (scopeVal === 'high_risk') return hay.includes('high-risk') || hay.includes('register') || hay.includes('annex iii');
+      if (scopeVal === 'transparency') return hay.includes('transparency') || hay.includes('art. 50') || hay.includes('synthetic');
+      if (scopeVal === 'regulatory') return hay.includes('regulator') || hay.includes('primary law') || hay.includes('dpa') || hay.includes('authority');
+      if (scopeVal === 'sovereign') return hay.includes('sovereign') || hay.includes('enterprise');
+      return true;
+    }
+
+    function outcomeBadge(row) {
+      if (row.fetch_outcome === 'verified') {
+        return '<span class="pill pill-ok">HTTP ' + esc(row.http_status) + ' Verified</span>';
+      }
+      if (row.fetch_outcome === 'blocked_waf') {
+        return '<span class="pill pill-warn">HTTP ' + esc(row.http_status) + ' WAF Blocked</span>';
+      }
+      if (row.fetch_outcome === 'network_error') {
+        return '<span class="pill pill-err">Network Error</span>';
+      }
+      return '<span class="pill pill-err">HTTP ' + esc(row.http_status) + ' Error</span>';
+    }
+
+    function renderSignalPills(row) {
+      const pills = [outcomeBadge(row)];
+      if (row.changed) {
+        pills.push('<span class="pill pill-info">Hash Changed</span>');
+      }
+      if (Array.isArray(row.anomaly_flags)) {
+        for (const f of row.anomaly_flags) {
+          if (f === 'content_changed') continue;
+          const cls = (f === 'status_degraded' || f === 'large_size_drop' || f === 'empty_body') ? 'pill-err' : 'pill-warn';
+          pills.push('<span class="pill ' + cls + '">' + esc(f.replace(/_/g, ' ')) + '</span>');
+        }
+      }
+      if (Array.isArray(row.redirect_chain) && row.redirect_chain.length > 0) {
+        pills.push('<span class="pill pill-neutral">' + row.redirect_chain.length + ' redirect' + (row.redirect_chain.length > 1 ? 's' : '') + '</span>');
+      }
+      if (row.content_length_delta_pct !== null && row.content_length_delta_pct !== undefined && row.content_length_delta_pct !== 0) {
+        const sign = row.content_length_delta_pct > 0 ? '+' : '';
+        pills.push('<span class="pill pill-neutral">&Delta; ' + sign + Number(row.content_length_delta_pct).toFixed(1) + '%</span>');
+      }
+      return pills.join('');
+    }
+
+    function renderEuMetaPills(row) {
+      const meta = row.source_metadata || {};
+      const parts = [];
+      const jur = meta.hq_country || row.jurisdiction;
+      if (jur) parts.push('<span class="pill pill-neutral">' + esc(jur) + '</span>');
+      if (meta.ai_act_scope) parts.push('<span class="pill pill-eu">' + esc(meta.ai_act_scope) + '</span>');
+      if (Array.isArray(meta.ai_act_articles)) {
+        for (const art of meta.ai_act_articles.slice(0, 3)) {
+          parts.push('<span class="pill pill-art">' + esc(art) + '</span>');
+        }
+      }
+      return parts.length ? '<div class="eu-tags">' + parts.join('') + '</div>' : '';
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function getEvidenceUrl(key) {
+      return LEDGER_CONFIG.evidenceEndpoint + '?key=' + encodeURIComponent(key);
+    }
+
+    function getBadgeUrl(key) {
+      return LEDGER_CONFIG.badgeEndpoint + '?key=' + encodeURIComponent(key);
+    }
+
+    function getBadgeHtml(key, vendorLabel) {
+      const badgeUrl = getBadgeUrl(key);
+      const evidenceUrl = getEvidenceUrl(key);
+      return '<a href="' + evidenceUrl + '" target="_blank" rel="noopener"><img src="' + badgeUrl + '" alt="' + LEDGER_CONFIG.brandName + ' verification badge for ' + (vendorLabel || key) + '" /></a>';
+    }
+
+    function getBadgeMd(key, vendorLabel) {
+      return '[![Verified on ' + LEDGER_CONFIG.brandName + ' — ' + (vendorLabel || key) + '](' + getBadgeUrl(key) + ')](' + getEvidenceUrl(key) + ')';
+    }
+
+    function renderAuditPreview(key) {
+      const r = allRows.find((x) => x.canonical_key === key) || allRows[0];
+      const activeKey = r ? r.canonical_key : (key || 'eual:ec:ai-office');
+      const vendorLabel = r ? (r.vendor + ' ' + r.scope) : activeKey;
+      const evidenceUrl = getEvidenceUrl(activeKey);
+      const badgeUrl = getBadgeUrl(activeKey);
+      const htmlCode = getBadgeHtml(activeKey, vendorLabel);
+      const mdCode = getBadgeMd(activeKey, vendorLabel);
+      const curlCmd = 'curl -s "' + evidenceUrl + '" | jq .';
+
+      document.getElementById('previewOpenEvidence').href = evidenceUrl;
+      document.getElementById('previewBadgeImg').src = badgeUrl;
+      document.getElementById('previewBadgeKey').textContent = 'key=' + activeKey + ' · site=' + LEDGER_CONFIG.siteCode;
+      document.getElementById('previewHtmlBox').textContent = htmlCode;
+      document.getElementById('previewMdBox').textContent = mdCode;
+      document.getElementById('previewCurlBox').textContent = curlCmd;
+
+      if (r) {
+        const meta = r.source_metadata || {};
+        const sampleObj = {
+          schema_version: '1.0',
+          site_code: LEDGER_CONFIG.siteCode,
+          jurisdiction: r.jurisdiction,
+          canonical_key: r.canonical_key,
+          ai_act_scope: meta.ai_act_scope || null,
+          ai_act_articles: meta.ai_act_articles || [],
+          digest_only: true,
+          chain_continuity_verified: true,
+          latest: {
+            snapshot_ref: r.snapshot_ref,
+            http_status: r.http_status,
+            fetch_outcome: r.fetch_outcome,
+            sha256: r.sha256 ? (r.sha256.slice(0, 16) + '...') : null,
+            row_hash: r.row_hash ? (r.row_hash.slice(0, 16) + '...') : null,
+            has_vault_copy: Boolean(r.has_vault_copy),
+            tsa_verified: Boolean(r.tsa_verified),
+            tsa_provider: r.tsa_provider || null,
+            redirect_hops: Array.isArray(r.redirect_chain) ? r.redirect_chain.length : 0
+          },
+          offline_verification: {
+            openssl_command: 'openssl ts -verify -digest ' + (r.row_hash || '<row_hash>') + ' -in response.tsr -CAfile cacert.pem'
+          }
+        };
+        document.getElementById('previewJsonSample').textContent = JSON.stringify(sampleObj, null, 2);
+      }
+
+      document.getElementById('previewCopyUrl').onclick = function () { copyText(evidenceUrl, this); };
+      document.getElementById('previewCopyHtml').onclick = function () { copyText(htmlCode, this); };
+      document.getElementById('previewCopyMd').onclick = function () { copyText(mdCode, this); };
+      document.getElementById('previewCopyCurl').onclick = function () { copyText(curlCmd, this); };
+    }
+
+    function renderNotableObservations() {
+      const list = document.getElementById('notableObsList');
+      list.innerHTML = NOTABLE_OBSERVATIONS.map((o) =>
+        '<li class="obs-item">' +
+          '<div class="obs-meta">' +
+            '<span class="mono-muted">' + esc(o.date) + '</span>' +
+            '<span class="pill pill-eu">' + esc(o.tag) + '</span>' +
+          '</div>' +
+          '<div class="obs-title">' + esc(o.title) + '</div>' +
+          '<p class="obs-desc">' + esc(o.detail) + '</p>' +
+        '</li>'
+      ).join('');
+    }
+
+    function renderLiveChanges() {
+      const list = document.getElementById('liveChangesList');
+      const changed = allRows
+        .filter((r) => r.changed || r.has_anomaly || r.last_verified_change_utc)
+        .sort((a, b) => String(b.last_verified_change_utc || b.observed_utc || '').localeCompare(String(a.last_verified_change_utc || a.observed_utc || '')))
+        .slice(0, 6);
+
+      if (!changed.length) {
+        list.innerHTML = '<li class="obs-item"><p class="obs-desc">Baseline established — future hash changes and redirect shifts will appear here automatically.</p></li>';
+        return;
+      }
+
+      list.innerHTML = changed.map((r) => {
+        const docLabel = DOC_CLASS_LABELS[r.doc_class] || r.doc_class || 'Document';
+        const ts = fmtUtc(r.last_verified_change_utc || r.observed_utc);
+        const evUrl = getEvidenceUrl(r.canonical_key);
+        return '<li class="obs-item">' +
+          '<div class="obs-meta">' +
+            '<span class="mono-muted">' + esc(ts) + '</span>' +
+            '<span class="pill ' + (r.changed ? 'pill-info' : 'pill-neutral') + '">' + (r.changed ? 'Hash Changed' : 'Baseline Verified') + '</span>' +
+            (r.has_vault_copy ? '<span class="pill pill-vault">Vault Backed</span>' : '') +
+          '</div>' +
+          '<div class="obs-title">' + esc(r.vendor) + ' — ' + esc(docLabel) + '</div>' +
+          '<p class="obs-desc">' +
+            'Digest <code>' + esc(r.sha256_short || (r.sha256 ? r.sha256.slice(0, 12) : 'null')) + '</code> · ' +
+            '<a href="' + evUrl + '" target="_blank" rel="noopener">Open Evidence Pack &rarr;</a>' +
+          '</p>' +
+        '</li>';
+      }).join('');
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const docClass = document.getElementById('classFilter').value;
+      const scopeVal = document.getElementById('scopeFilter').value;
+      const outcome = document.getElementById('outcomeFilter').value;
+      const anomalyOnly = document.getElementById('anomalyOnly').checked;
+
+      const filtered = allRows.filter((r) => {
+        if (docClass && r.doc_class !== docClass) return false;
+        if (!matchesScopeFilter(r, scopeVal)) return false;
+        if (outcome && r.fetch_outcome !== outcome) return false;
+        if (anomalyOnly && !(r.changed || r.has_anomaly)) return false;
+        if (q) {
+          const meta = r.source_metadata || {};
+          const hay = [
+            r.vendor, r.scope, r.canonical_key, r.doc_class, r.jurisdiction,
+            r.sha256, r.snapshot_ref, r.source_url,
+            meta.ai_act_scope, meta.provider_type, meta.hq_country,
+            Array.isArray(meta.ai_act_articles) ? meta.ai_act_articles.join(' ') : ''
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('rowCountLabel').textContent = filtered.length + ' of ' + allRows.length + ' EU sources';
+      const tbody = document.getElementById('ledgerBody');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:28px;color:#64748b;">No EU sources match the selected filters.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r) => {
+        const docLabel = DOC_CLASS_LABELS[r.doc_class] || r.doc_class || 'Document';
+        const evidenceUrl = getEvidenceUrl(r.canonical_key);
+        const vaultPill = r.has_vault_copy
+          ? '<span class="pill pill-vault" title="Raw HTTP 200 artifact archived in strictly private NDA-only policy-vault/eual/">Vault Archived (Private)</span>'
+          : (r.fetch_outcome === 'verified'
+              ? '<span class="pill pill-neutral" title="Raw artifact queued for next daily vault attestation">Vault Queued</span>'
+              : '<span class="pill pill-neutral" title="Only HTTP 200 responses are archived in the private vault">No HTTP 200 Copy</span>');
+        const tsaPill = r.tsa_verified
+          ? '<span class="pill pill-tsa" title="Independent RFC 3161 TSA signed proof archived">RFC 3161 · ' + esc(r.tsa_provider || 'TSA') + '</span>'
+          : '<span class="pill pill-neutral">TSA Pending</span>';
+        const hashLine = r.sha256
+          ? '<div class="mono" title="' + esc(r.sha256) + '">sha256: ' + esc(r.sha256_short || r.sha256.slice(0, 12)) + '&hellip;</div>'
+          : '<div class="mono-muted">sha256: null (not verified)</div>';
+        const chainLine = '<div class="mono-muted" title="' + esc(r.row_hash || '') + '">chain: ' + esc(r.row_hash_short || '—') + ' · ' + esc(r.snapshot_ref || '') + '</div>';
+        const sizeLine = '<div class="mono-muted">size: ' + fmtBytes(r.content_length_bytes) + (r.content_type ? ' · ' + esc(r.content_type) : '') + '</div>';
+
+        return '<tr>' +
+          '<td>' +
+            '<div class="vendor-name">' + esc(r.vendor) + ' <span class="pill pill-neutral">' + esc(docLabel) + '</span></div>' +
+            '<div class="scope-name">' + esc(r.scope) + '</div>' +
+            renderEuMetaPills(r) +
+            '<div class="url-line"><a href="' + esc(r.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.source_url) + '</a></div>' +
+          '</td>' +
+          '<td>' + renderSignalPills(r) + '</td>' +
+          '<td>' + hashLine + chainLine + sizeLine + '</td>' +
+          '<td><div>' + vaultPill + '</div><div>' + tsaPill + '</div>' +
+            (r.tsa_gen_time_utc ? '<div class="mono-muted">' + fmtUtc(r.tsa_gen_time_utc) + '</div>' : '') +
+          '</td>' +
+          '<td>' +
+            '<div class="mono">' + fmtUtc(r.observed_utc) + '</div>' +
+            '<div class="mono-muted">Last change: ' + fmtUtc(r.last_verified_change_utc) + '</div>' +
+          '</td>' +
+          '<td><div class="actions-col">' +
+            '<a class="btn btn-primary" href="' + evidenceUrl + '" target="_blank" rel="noopener">Evidence Pack (JSON)</a>' +
+            '<button type="button" class="btn btn-accent-soft" data-badge="' + esc(r.canonical_key) + '">Embed SVG Badge</button>' +
+            '<button type="button" class="btn" data-inspect="' + esc(r.canonical_key) + '">Inspect &amp; Copy Proof</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function openInspectModal(key) {
+      const r = allRows.find((x) => x.canonical_key === key);
+      if (!r) return;
+      const meta = r.source_metadata || {};
+      const modal = document.getElementById('detailModal');
+      document.getElementById('modalTitle').textContent = r.vendor + ' — ' + r.scope;
+      const evidenceUrl = getEvidenceUrl(r.canonical_key);
+      const opensslCmd = 'openssl ts -verify -digest ' + (r.row_hash || '<row_hash>') + ' -in response.tsr -CAfile cacert.pem';
+      const redirects = Array.isArray(r.redirect_chain) && r.redirect_chain.length
+        ? r.redirect_chain.map((h) => h.status + ': ' + h.from + ' -> ' + h.to).join('\n')
+        : 'None (direct response)';
+      const articles = Array.isArray(meta.ai_act_articles) && meta.ai_act_articles.length ? meta.ai_act_articles.join(', ') : '—';
+      document.getElementById('modalBody').innerHTML =
+        '<dl class="kv-list">' +
+          '<dt>Canonical Key</dt><dd class="mono">' + esc(r.canonical_key) + '</dd>' +
+          '<dt>Jurisdiction / Scope</dt><dd>' + esc([meta.hq_country || r.jurisdiction, meta.ai_act_scope].filter(Boolean).join(' · ') || 'EU') + '</dd>' +
+          '<dt>EU AI Act References</dt><dd class="mono">' + esc(articles) + '</dd>' +
+          '<dt>Snapshot Ref</dt><dd class="mono">' + esc(r.snapshot_ref) + '</dd>' +
+          '<dt>Source URL</dt><dd><a href="' + esc(r.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.source_url) + '</a></dd>' +
+          '<dt>Final URL</dt><dd>' + esc(r.final_url || r.source_url) + '</dd>' +
+          '<dt>Normalized SHA-256</dt><dd class="mono">' + esc(r.sha256 || 'null') + '</dd>' +
+          '<dt>Chain Row Hash</dt><dd class="mono">' + esc(r.row_hash || '—') + '</dd>' +
+          '<dt>Previous Row Hash</dt><dd class="mono">' + esc(r.prev_hash || '—') + '</dd>' +
+          '<dt>Private Vault</dt><dd>' + (r.has_vault_copy ? 'Archived in private policy-vault/eual/ (NDA-only hash verification)' : 'Pending next verified HTTP 200 vault run') + '</dd>' +
+          '<dt>RFC 3161 TSA</dt><dd>' + (r.tsa_verified ? 'Verified via ' + esc(r.tsa_provider) + ' at ' + fmtUtc(r.tsa_gen_time_utc) : 'Pending next TSA run') + '</dd>' +
+        '</dl>' +
+        '<div class="code-head"><span>Permanent Evidence Pack URL (Digest-Only JSON)</span><button type="button" class="btn btn-copy" id="mCopyEvUrl">Copy URL</button></div>' +
+        '<div class="code-box">' + esc(evidenceUrl) + '</div>' +
+        '<div class="code-head"><span>Redirect Chain</span></div>' +
+        '<div class="code-box">' + esc(redirects) + '</div>' +
+        '<div class="code-head"><span>Offline RFC 3161 Verification Command</span><button type="button" class="btn btn-copy" id="mCopyOpenssl">Copy Command</button></div>' +
+        '<div class="code-box">' + esc(opensslCmd) + '</div>' +
+        '<p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">' +
+          '<a class="btn btn-primary" href="' + evidenceUrl + '" target="_blank" rel="noopener">Open Full JSON Evidence Pack</a>' +
+          '<button type="button" class="btn btn-accent-soft" id="mOpenBadge">Get Embeddable SVG Badge</button>' +
+          (r.sha256 ? '<button type="button" class="btn btn-copy" id="mCopySha">Copy SHA-256</button>' : '') +
+        '</p>';
+      document.getElementById('mCopyEvUrl').onclick = function () { copyText(evidenceUrl, this); };
+      document.getElementById('mCopyOpenssl').onclick = function () { copyText(opensslCmd, this); };
+      document.getElementById('mOpenBadge').onclick = () => openBadgeModal(r.canonical_key);
+      if (r.sha256) {
+        document.getElementById('mCopySha').onclick = function () { copyText(r.sha256, this); };
+      }
+      modal.showModal();
+    }
+
+    function openBadgeModal(key) {
+      const r = allRows.find((x) => x.canonical_key === key);
+      if (!r) return;
+      const modal = document.getElementById('detailModal');
+      document.getElementById('modalTitle').textContent = 'Embed EU AI Ledger Badge — ' + r.vendor + ' (' + r.scope + ')';
+      const badgeUrl = getBadgeUrl(r.canonical_key);
+      const evidenceUrl = getEvidenceUrl(r.canonical_key);
+      const vendorLabel = r.vendor + ' ' + r.scope;
+      const htmlSnippet = getBadgeHtml(r.canonical_key, vendorLabel);
+      const mdSnippet = getBadgeMd(r.canonical_key, vendorLabel);
+
+      document.getElementById('modalBody').innerHTML =
+        '<p style="margin-top:0;color:#475569;">Live SVG preview (updates automatically after each 06:08 UTC EU attestation and links straight to the JSON Evidence Pack):</p>' +
+        '<div class="badge-stage">' +
+          '<img src="' + badgeUrl + '" alt="EU AI Ledger verification badge preview" style="height:24px;" />' +
+          '<a class="btn" href="' + evidenceUrl + '" target="_blank" rel="noopener">Open Evidence Pack</a>' +
+        '</div>' +
+        '<div class="code-head"><span>HTML Embed (Trust Centers / B2G Procurement Dossiers)</span><button type="button" class="btn btn-copy" id="mCopyHtml">Copy HTML</button></div>' +
+        '<div class="code-box">' + esc(htmlSnippet) + '</div>' +
+        '<div class="code-head"><span>Markdown Embed (GitHub / Notion / AI Inventories)</span><button type="button" class="btn btn-copy" id="mCopyMd">Copy Markdown</button></div>' +
+        '<div class="code-box">' + esc(mdSnippet) + '</div>' +
+        '<div class="code-head"><span>Direct SVG Badge URL</span><button type="button" class="btn btn-copy" id="mCopyBadgeUrl">Copy SVG URL</button></div>' +
+        '<div class="code-box">' + esc(badgeUrl) + '</div>' +
+        '<p style="font-size:12px;color:#64748b;margin-bottom:0;">Badges serve strictly digest-only verification status and set zero cookies.</p>';
+      document.getElementById('mCopyHtml').onclick = function () { copyText(htmlSnippet, this); };
+      document.getElementById('mCopyMd').onclick = function () { copyText(mdSnippet, this); };
+      document.getElementById('mCopyBadgeUrl').onclick = function () { copyText(badgeUrl, this); };
+      modal.showModal();
+    }
+
+    async function loadLedger() {
+      try {
+        const res = await fetch(LEDGER_CONFIG.feedEndpoint, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allRows = Array.isArray(data.rows) ? data.rows : [];
+        document.getElementById('metaGenerated').textContent = fmtUtc(data.generated_utc);
+        document.getElementById('kpiTotal').textContent = data.count ?? allRows.length;
+        document.getElementById('kpiVerified').textContent = data.verified_count ?? 0;
+        document.getElementById('kpiBlockedSub').textContent = (data.blocked_count ?? 0) + ' WAF-blocked (transparently logged)';
+        document.getElementById('kpiVault').textContent = data.vault_backed_count ?? 0;
+        document.getElementById('kpiTsa').textContent = data.tsa_verified_count ?? 0;
+        const anom = (data.anomaly_count ?? 0) || (data.changed_count ?? 0);
+        document.getElementById('kpiAnomalies').textContent = anom;
+        document.getElementById('kpiChangedSub').textContent = (data.changed_count ?? 0) + ' hash changes · ' + (data.anomaly_count ?? 0) + ' anomaly flags';
+        renderTable();
+        renderLiveChanges();
+        const sel = document.getElementById('previewSourceSelect');
+        if (allRows.length) {
+          sel.innerHTML = allRows.map((r) =>
+            '<option value="' + esc(r.canonical_key) + '">' + esc(r.vendor + ' — ' + r.scope + ' (' + r.canonical_key + ')') + '</option>'
+          ).join('');
+          const preferred = allRows.find((r) => r.canonical_key === 'eual:ec:ai-office') || allRows.find((r) => r.fetch_outcome === 'verified') || allRows[0];
+          sel.value = preferred.canonical_key;
+          renderAuditPreview(preferred.canonical_key);
+        }
+      } catch (err) {
+        document.getElementById('ledgerBody').innerHTML =
+          '<tr><td colspan="6" style="text-align:center;padding:28px;color:#991b1b;">Unable to load live EU ledger feed (' + esc(err.message) + '). Please try again shortly.</td></tr>';
+      }
+    }
+
+    function sendPrivacyBeacon() {
+      if (!LEDGER_CONFIG.enablePrivacyBeacon) return;
+      try {
+        const payload = JSON.stringify({
+          site_code: LEDGER_CONFIG.siteCode,
+          event_type: 'pageview',
+          target_key: (location.pathname || '/').split('?')[0].split('#')[0],
+          referrer: document.referrer || ''
+        });
+        fetch(LEDGER_CONFIG.beaconEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('classFilter').addEventListener('change', renderTable);
+    document.getElementById('scopeFilter').addEventListener('change', renderTable);
+    document.getElementById('outcomeFilter').addEventListener('change', renderTable);
+    document.getElementById('anomalyOnly').addEventListener('change', renderTable);
+    document.getElementById('previewSourceSelect').addEventListener('change', (e) => renderAuditPreview(e.target.value));
+    document.getElementById('modalClose').addEventListener('click', () => document.getElementById('detailModal').close());
+
+    document.getElementById('ledgerBody').addEventListener('click', (e) => {
+      const inspectBtn = e.target.closest('[data-inspect]');
+      if (inspectBtn) return openInspectModal(inspectBtn.getAttribute('data-inspect'));
+      const badgeBtn = e.target.closest('[data-badge]');
+      if (badgeBtn) return openBadgeModal(badgeBtn.getAttribute('data-badge'));
+    });
+
+    document.getElementById('subscribeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('subMsg');
+      const btn = document.getElementById('subBtn');
+      msg.className = 'form-msg';
+      btn.disabled = true;
+      try {
+        const res = await fetch(LEDGER_CONFIG.subscribeEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            site_code: LEDGER_CONFIG.siteCode,
+            email: document.getElementById('subEmail').value.trim(),
+            cadence: document.getElementById('subCadence').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Subscription failed');
+        msg.textContent = data.status === 'already_confirmed'
+          ? 'This email address is already confirmed for the weekly EU AI digest.'
+          : 'Confirmation link sent. Please check your inbox to complete double opt-in.';
+        msg.className = 'form-msg ok';
+        document.getElementById('subscribeForm').reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-msg err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('fbMsg');
+      const btn = document.getElementById('fbBtn');
+      msg.className = 'form-msg';
+      btn.disabled = true;
+      try {
+        const res = await fetch(LEDGER_CONFIG.feedbackEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic: document.getElementById('fbTopic').value,
+            email: document.getElementById('fbEmail').value.trim(),
+            message: document.getElementById('fbMessage').value.trim()
+          })
+        });
+        if (!res.ok) throw new Error('Submission failed (HTTP ' + res.status + ')');
+        msg.textContent = 'Thank you — your EU source submission has been received.';
+        msg.className = 'form-msg ok';
+        document.getElementById('feedbackForm').reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-msg err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    renderNotableObservations();
+    renderAuditPreview('eual:ec:ai-office');
+    loadLedger();
+    sendPrivacyBeacon();
+  </script>
+  <script>document.getElementById('copyrightYear').textContent=Math.max(2026,new Date().getUTCFullYear());</script>
+</body>
+</html>
