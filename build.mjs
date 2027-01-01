@@ -195,6 +195,7 @@ function renderVendorPage(cfg, r, generatedUtc) {
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Dataset',
+    license: "https://creativecommons.org/licenses/by/4.0/",
     name: `${r.vendor} — ${r.scope} Cryptographic Policy Ledger`,
     description: `Independent digest-only SHA-256 and RFC 3161 timestamp attestation record for ${r.vendor} (${r.scope}). No copyrighted policy text is reproduced.`,
     url: pageUrl,
